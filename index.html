@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人体姿态估计 - 火柴人绘制</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>人体姿态估计 - 火柴人绘制</h1>
+            <p class="subtitle">使用 MoveNet ONNX 模型实时检测人体关键点</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <button id="imageBtn" class="btn btn-primary">📷 上传图片</button>
+                <button id="cameraBtn" class="btn btn-secondary">🎥 开启摄像头</button>
+                <button id="stopCameraBtn" class="btn btn-danger" disabled>⏹️ 停止摄像头</button>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+            </div>
+            <div class="control-group">
+                <label class="switch-label">
+                    <span>显示原图</span>
+                    <input type="checkbox" id="showOriginal" checked>
+                    <span class="slider"></span>
+                </label>
+                <label class="switch-label">
+                    <span>显示关键点</span>
+                    <input type="checkbox" id="showKeypoints" checked>
+                    <span class="slider"></span>
+                </label>
+                <label class="switch-label">
+                    <span>显示骨骼</span>
+                    <input type="checkbox" id="showSkeleton" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="model-status">
+            <span id="statusText">模型加载中...</span>
+            <div class="loader" id="loader"></div>
+        </div>
+
+        <div class="canvas-container">
+            <video id="video" autoplay playsinline hidden></video>
+            <canvas id="canvas"></canvas>
+            <canvas id="hiddenCanvas" hidden></canvas>
+        </div>
+
+        <div class="info-panel" id="infoPanel" hidden>
+            <h3>检测信息</h3>
+            <div class="info-content">
+                <div class="info-item">
+                    <span class="label">检测到人数:</span>
+                    <span class="value" id="personCount">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">置信度:</span>
+                    <span class="value" id="confidence">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">推理时间:</span>
+                    <span class="value" id="inferenceTime">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="keypoints-list" id="keypointsList" hidden>
+            <h3>关键点坐标</h3>
+            <div class="keypoints-grid" id="keypointsGrid"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
